@@ -13,9 +13,7 @@ describe('normalizeError', () => {
 
     expect(error.code).toBe('authentication')
     expect(error.canRetry).toBe(false)
-    expect(error.message).toBe(
-      'El email o la contraseña no son correctos.'
-    )
+    expect(error.message).toBe('El email o la contraseña no son correctos.')
   })
 
   it('normalizes permission errors', () => {
@@ -51,5 +49,19 @@ describe('normalizeError', () => {
 
     expect(error.code).toBe('unknown')
     expect(error.message).not.toContain('secret technical detail')
+  })
+
+  it('normalizes connection failures', () => {
+    const error = normalizeError(new TypeError('Failed to fetch'))
+
+    expect(error.code).toBe('network')
+    expect(error.canRetry).toBe(true)
+  })
+
+  it('normalizes row-level permission denial', () => {
+    const error = normalizeError({ code: '42501', status: 403 })
+
+    expect(error.code).toBe('permission')
+    expect(error.canRetry).toBe(false)
   })
 })

@@ -7,6 +7,9 @@ make check
 echo "🔍 Running ESLint..."
 make lint
 
+echo "🧪 Running tests..."
+make test
+
 echo "✨ Formatting with Prettier..."
 make format
 

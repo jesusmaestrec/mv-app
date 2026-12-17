@@ -1,4 +1,4 @@
-.PHONY: help install dev build lint format preview clean test
+.PHONY: help install dev build lint format preview clean test check
 
 # Variables
 NODE_VERSION := 24
@@ -22,6 +22,7 @@ help:
 	@echo "  $(BLUE)make lint$(NC)         - Run ESLint"
 	@echo "  $(BLUE)make lint-fix$(NC)     - Fix ESLint errors automatically"
 	@echo "  $(BLUE)make format$(NC)       - Format code with Prettier"
+	@echo "  $(BLUE)make test$(NC)         - Run the Vitest test suite"
 	@echo "  $(BLUE)make clean$(NC)        - Clean build artifacts"
 	@echo "  $(BLUE)make check$(NC)        - Run lint and type checks"
 	@echo ""
@@ -56,6 +57,10 @@ lint-fix:
 format:
 	@echo "$(GREEN)Formatting code...$(NC)"
 	$(PNPM) format
+
+test:
+	@echo "$(GREEN)Running Vitest tests...$(NC)"
+	$(PNPM) test
 
 check:
 	@echo "$(GREEN)Running checks (TypeScript + ESLint)...$(NC)"
