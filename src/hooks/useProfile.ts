@@ -5,7 +5,12 @@ import { useAuth } from './useAuth'
 export function useProfile() {
   const { user } = useAuth()
 
-  const { data: profile, isLoading: loading, error, refetch } = useQuery({
+  const {
+    data: profile,
+    isLoading: loading,
+    error,
+    refetch
+  } = useQuery({
     queryKey: ['profile', user?.id],
     queryFn: () => {
       if (!user?.id) throw new Error('Cannot load profile without a user')

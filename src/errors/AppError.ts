@@ -65,11 +65,7 @@ export function normalizeError(error: unknown): AppError {
       )
     }
 
-    if (
-      code === 'PGRST116' ||
-      supabaseError.status === 404 ||
-      code === '404'
-    ) {
+    if (code === 'PGRST116' || supabaseError.status === 404 || code === '404') {
       return new AppError(
         'No se encontró la información solicitada.',
         'not_found',

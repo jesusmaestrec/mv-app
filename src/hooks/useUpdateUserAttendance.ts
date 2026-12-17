@@ -14,10 +14,7 @@ export function useUpdateUserAttendance() {
         )
       })
       .catch((error) => {
-        showNotification(
-          'error',
-          normalizeError(error).message
-        )
+        showNotification('error', normalizeError(error).message)
         throw error
       })
   }
