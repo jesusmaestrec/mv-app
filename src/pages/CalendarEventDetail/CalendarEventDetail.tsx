@@ -1,9 +1,6 @@
-import { useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+import { useCalendarEventDetail } from '@/hooks'
 
-import { useAuth, useCalendarEventDetail } from '@/hooks'
-
-import { EmptyView, Loading } from '@/components'
+import { EmptyView, ErrorView, Loading } from '@/components'
 
 import { EventHeader } from './EventHeader'
 import { EventDescription } from './EventDescription'
@@ -11,20 +8,22 @@ import { AttendancePanel } from './AttendancePanel'
 import { EventApplicants } from './EventApplicants'
 
 export const CalendarEventDetail = () => {
-  const { id } = useParams()
-  const { user } = useAuth()
-
-  const { loading, calendarEvent, initCalendarEventDetail } =
+  const { loading, error, calendarEvent, refetchAll } =
     useCalendarEventDetail()
-
-  useEffect(() => {
-    if (id && user) void initCalendarEventDetail(id, user.id)
-  }, [id, user, initCalendarEventDetail])
 
   return (
     <div className="h-full">
       <Loading isLoading={loading}>
-        {!calendarEvent ? (
+        {error ? (
+          <ErrorView
+            message={
+              error instanceof Error
+                ? error.message
+                : 'No se pudo cargar el evento.'
+            }
+            onRetry={() => void refetchAll()}
+          />
+        ) : !calendarEvent ? (
           <EmptyView />
         ) : (
           <div className="bg-white px-4 py-6 space-y-6">

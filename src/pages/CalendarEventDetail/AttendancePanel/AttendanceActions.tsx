@@ -11,13 +11,7 @@ import {
 export const AttendanceActions = () => {
   const { user } = useAuth()
 
-  const {
-    calendarEvent,
-    userAttendance,
-    getUserAttendance,
-    getEventAttendance,
-    getEventApplicants
-  } = useCalendarEventDetail()
+  const { calendarEvent, userAttendance } = useCalendarEventDetail()
 
   const { create } = useCreateUserAttendance()
   const { update } = useUpdateUserAttendance()
@@ -49,12 +43,8 @@ export const AttendanceActions = () => {
       if (!userAttendance) {
         await create(calendarEvent.id, user.id, value)
       } else {
-        await update(userAttendance.id, value)
+        await update(userAttendance.id, value, calendarEvent.id)
       }
-
-      getUserAttendance(calendarEvent.id, user.id)
-      getEventAttendance(calendarEvent.id)
-      getEventApplicants(calendarEvent.id)
     } catch {
       return
     }
