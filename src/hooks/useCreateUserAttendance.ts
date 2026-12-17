@@ -19,13 +19,13 @@ export function useCreateUserAttendance() {
       confirmed: boolean
     }) => createUserAttendance(eventId, userId, confirmed),
     onSuccess: (_data, variables) => {
-        showNotification(
-          'success',
-          `Asistencia ${variables.confirmed ? 'confirmada' : 'rechazada'}`
-        )
-        void queryClient.invalidateQueries({
-          queryKey: calendarEventKeys.detail(variables.eventId)
-        })
+      showNotification(
+        'success',
+        `Asistencia ${variables.confirmed ? 'confirmada' : 'rechazada'}`
+      )
+      void queryClient.invalidateQueries({
+        queryKey: calendarEventKeys.detail(variables.eventId)
+      })
     },
     onError: (error) => {
       showNotification('error', normalizeError(error).message)

@@ -9,21 +9,16 @@ export function useUpdateUserAttendance() {
   const queryClient = useQueryClient()
 
   const mutation = useMutation({
-    mutationFn: ({
-      id,
-      confirmed
-    }: {
-      id: string
-      confirmed: boolean
-    }) => updateUserAttendance(id, confirmed),
+    mutationFn: ({ id, confirmed }: { id: string; confirmed: boolean }) =>
+      updateUserAttendance(id, confirmed),
     onSuccess: (_data, variables) => {
-        showNotification(
-          'success',
-          `Asistencia ${variables.confirmed ? 'confirmada' : 'rechazada'}`
-        )
-        void queryClient.invalidateQueries({
-          queryKey: calendarEventKeys.all
-        })
+      showNotification(
+        'success',
+        `Asistencia ${variables.confirmed ? 'confirmada' : 'rechazada'}`
+      )
+      void queryClient.invalidateQueries({
+        queryKey: calendarEventKeys.all
+      })
     },
     onError: (error) => {
       showNotification('error', normalizeError(error).message)

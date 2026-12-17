@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { createCalendarEvent } from '@/services'
 import type { NewCalendarEvent } from '@/interfaces'
 import { useNotification } from './useNotification'
@@ -6,23 +6,23 @@ import { normalizeError } from '@/errors'
 
 export function useCreateCalendarEvent() {
   const { showNotification } = useNotification()
+  const queryClient = useQueryClient()
 
-  const [loading, setLoading] = useState(false)
+  const mutation = useMutation({
+    mutationFn: (newCalendarEvent: NewCalendarEvent) =>
+      createCalendarEvent(newCalendarEvent),
+    onSuccess: () => {
+      showNotification('success', 'Evento creado con exito')
+      void queryClient.invalidateQueries({ queryKey: ['activities'] })
+      void queryClient.invalidateQueries({ queryKey: ['rehearsals'] })
+    },
+    onError: (error) => {
+      showNotification('error', normalizeError(error).message)
+    }
+  })
 
-  const create = async (newCalendarEvent: NewCalendarEvent) => {
-    setLoading(true)
-    await createCalendarEvent(newCalendarEvent)
-      .then(() => {
-        showNotification('success', 'Evento creado con exito')
-      })
-      .catch((error) => {
-        showNotification('error', normalizeError(error).message)
-        throw error
-      })
-      .finally(() => {
-        setLoading(false)
-      })
+  return {
+    create: mutation.mutateAsync,
+    loading: mutation.isPending
   }
-
-  return { create, loading }
 }
