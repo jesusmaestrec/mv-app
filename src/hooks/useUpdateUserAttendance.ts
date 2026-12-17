@@ -1,35 +1,37 @@
 import { updateUserAttendance } from '@/services'
 import { useNotification } from './useNotification'
 import { normalizeError } from '@/errors'
-import { useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { calendarEventKeys } from './useCalendarEventDetail'
 
 export function useUpdateUserAttendance() {
   const { showNotification } = useNotification()
   const queryClient = useQueryClient()
 
-  const update = async (
-    id: string,
-    confirmed: boolean,
-    eventId?: string
-  ) => {
-    await updateUserAttendance(id, confirmed)
-      .then(() => {
+  const mutation = useMutation({
+    mutationFn: ({
+      id,
+      confirmed
+    }: {
+      id: string
+      confirmed: boolean
+    }) => updateUserAttendance(id, confirmed),
+    onSuccess: (_data, variables) => {
         showNotification(
           'success',
-          `Asistencia ${confirmed ? 'confirmada' : 'rechazada'}`
+          `Asistencia ${variables.confirmed ? 'confirmada' : 'rechazada'}`
         )
         void queryClient.invalidateQueries({
-          queryKey: eventId
-            ? calendarEventKeys.detail(eventId)
-            : calendarEventKeys.all
+          queryKey: calendarEventKeys.all
         })
-      })
-      .catch((error) => {
-        showNotification('error', normalizeError(error).message)
-        throw error
-      })
-  }
+    },
+    onError: (error) => {
+      showNotification('error', normalizeError(error).message)
+    }
+  })
 
-  return { update }
+  return {
+    update: mutation.mutateAsync,
+    loading: mutation.isPending
+  }
 }

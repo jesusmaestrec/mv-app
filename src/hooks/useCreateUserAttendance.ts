@@ -1,33 +1,39 @@
 import { createUserAttendance } from '@/services'
 import { useNotification } from './useNotification'
 import { normalizeError } from '@/errors'
-import { useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { calendarEventKeys } from './useCalendarEventDetail'
 
 export function useCreateUserAttendance() {
   const { showNotification } = useNotification()
   const queryClient = useQueryClient()
 
-  const create = async (
-    eventId: string,
-    userId: string,
-    confirmed: boolean
-  ) => {
-    await createUserAttendance(eventId, userId, confirmed)
-      .then(() => {
+  const mutation = useMutation({
+    mutationFn: ({
+      eventId,
+      userId,
+      confirmed
+    }: {
+      eventId: string
+      userId: string
+      confirmed: boolean
+    }) => createUserAttendance(eventId, userId, confirmed),
+    onSuccess: (_data, variables) => {
         showNotification(
           'success',
-          `Asistencia ${confirmed ? 'confirmada' : 'rechazada'}`
+          `Asistencia ${variables.confirmed ? 'confirmada' : 'rechazada'}`
         )
         void queryClient.invalidateQueries({
-          queryKey: calendarEventKeys.detail(eventId)
+          queryKey: calendarEventKeys.detail(variables.eventId)
         })
-      })
-      .catch((error) => {
-        showNotification('error', normalizeError(error).message)
-        throw error
-      })
-  }
+    },
+    onError: (error) => {
+      showNotification('error', normalizeError(error).message)
+    }
+  })
 
-  return { create }
+  return {
+    create: mutation.mutateAsync,
+    loading: mutation.isPending
+  }
 }

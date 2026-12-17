@@ -13,8 +13,9 @@ export const AttendanceActions = () => {
 
   const { calendarEvent, userAttendance } = useCalendarEventDetail()
 
-  const { create } = useCreateUserAttendance()
-  const { update } = useUpdateUserAttendance()
+  const { create, loading: creating } = useCreateUserAttendance()
+  const { update, loading: updating } = useUpdateUserAttendance()
+  const loading = creating || updating
 
   const status =
     userAttendance?.confirmed === true
@@ -41,9 +42,16 @@ export const AttendanceActions = () => {
 
     try {
       if (!userAttendance) {
-        await create(calendarEvent.id, user.id, value)
+        await create({
+          eventId: calendarEvent.id,
+          userId: user.id,
+          confirmed: value
+        })
       } else {
-        await update(userAttendance.id, value, calendarEvent.id)
+        await update({
+          id: userAttendance.id,
+          confirmed: value
+        })
       }
     } catch {
       return
@@ -98,7 +106,7 @@ export const AttendanceActions = () => {
                 if (isSameValue) return
                 setAttendance(opt.value)
               }}
-              disabled={isSameValue}
+              disabled={isSameValue || loading}
               whileTap={{ scale: isSameValue ? 1 : 0.94 }}
               whileHover={{ scale: isSameValue ? 1 : 1.01 }}
               transition={{

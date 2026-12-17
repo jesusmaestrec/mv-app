@@ -10,8 +10,7 @@ import { useAuth } from './useAuth'
 
 export const calendarEventKeys = {
   all: ['calendar-event'] as const,
-  detail: (eventId: string) =>
-    [...calendarEventKeys.all, eventId] as const,
+  detail: (eventId: string) => [...calendarEventKeys.all, eventId] as const,
   calendarEvent: (eventId: string) =>
     [...calendarEventKeys.detail(eventId), 'event'] as const,
   attendance: (eventId: string) =>
@@ -110,10 +109,7 @@ export function useCalendarEventDetail() {
       invalidateEvent(requestedEventId),
     getEventAttendance: (requestedEventId: string) =>
       invalidateEvent(requestedEventId),
-    getUserAttendance: (
-      requestedEventId: string,
-      requestedUserId: string
-    ) =>
+    getUserAttendance: (requestedEventId: string, requestedUserId: string) =>
       queryClient.invalidateQueries({
         queryKey: calendarEventKeys.userAttendance(
           requestedEventId,

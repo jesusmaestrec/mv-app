@@ -4,13 +4,17 @@ import type { ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useCalendarEventDetail } from './useCalendarEventDetail'
 
-const { getCalendarEvent, getEventApplicants, getEventAttendance, getUserAttendance } =
-  vi.hoisted(() => ({
-    getCalendarEvent: vi.fn(),
-    getEventApplicants: vi.fn(),
-    getEventAttendance: vi.fn(),
-    getUserAttendance: vi.fn()
-  }))
+const {
+  getCalendarEvent,
+  getEventApplicants,
+  getEventAttendance,
+  getUserAttendance
+} = vi.hoisted(() => ({
+  getCalendarEvent: vi.fn(),
+  getEventApplicants: vi.fn(),
+  getEventAttendance: vi.fn(),
+  getUserAttendance: vi.fn()
+}))
 
 vi.mock('@/services', () => ({
   getCalendarEvent: (...args: unknown[]) => getCalendarEvent(...args),
@@ -36,9 +40,7 @@ vi.mock('./useAuth', () => ({
 function createWrapper(queryClient: QueryClient) {
   return function Wrapper({ children }: { children: ReactNode }) {
     return (
-      <QueryClientProvider client={queryClient}>
-        {children}
-      </QueryClientProvider>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     )
   }
 }

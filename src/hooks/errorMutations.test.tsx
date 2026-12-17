@@ -24,9 +24,7 @@ function createWrapper() {
 
   return function Wrapper({ children }: { children: ReactNode }) {
     return (
-      <QueryClientProvider client={queryClient}>
-        {children}
-      </QueryClientProvider>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     )
   }
 }
@@ -91,7 +89,11 @@ describe('error-aware mutation hooks', () => {
     })
 
     await act(async () => {
-      await result.current.create('event-1', 'user-1', true)
+      await result.current.create({
+        eventId: 'event-1',
+        userId: 'user-1',
+        confirmed: true
+      })
     })
 
     expect(createUserAttendance).toHaveBeenCalledWith('event-1', 'user-1', true)
@@ -108,7 +110,11 @@ describe('error-aware mutation hooks', () => {
 
     await act(async () => {
       await expect(
-        result.current.create('event-1', 'user-1', false)
+        result.current.create({
+          eventId: 'event-1',
+          userId: 'user-1',
+          confirmed: false
+        })
       ).rejects.toMatchObject({ code: '23505' })
     })
 
@@ -122,7 +128,10 @@ describe('error-aware mutation hooks', () => {
     })
 
     await act(async () => {
-      await result.current.update('attendance-1', false)
+      await result.current.update({
+        id: 'attendance-1',
+        confirmed: false
+      })
     })
 
     expect(updateUserAttendance).toHaveBeenCalledWith('attendance-1', false)

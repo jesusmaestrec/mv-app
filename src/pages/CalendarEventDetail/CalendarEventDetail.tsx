@@ -8,8 +8,7 @@ import { AttendancePanel } from './AttendancePanel'
 import { EventApplicants } from './EventApplicants'
 
 export const CalendarEventDetail = () => {
-  const { loading, error, calendarEvent, refetchAll } =
-    useCalendarEventDetail()
+  const { loading, error, calendarEvent, refetchAll } = useCalendarEventDetail()
 
   return (
     <div className="h-full">
