@@ -1,14 +1,23 @@
 import { useRehearsalsThisWeek, useProfile, useActivities } from '@/hooks'
-import { EmptyView, Loading } from '@/components'
+import { EmptyView, ErrorView, Loading } from '@/components'
 import { EventItem } from './EventItem'
 
 export const EventItemList = () => {
   const { profile } = useProfile()
 
-  const { rehearsalsThisWeek, loading: rehearsalLoading } =
-    useRehearsalsThisWeek(profile?.voice)
+  const {
+    rehearsalsThisWeek,
+    loading: rehearsalLoading,
+    error: rehearsalError,
+    refetch: refetchRehearsals
+  } = useRehearsalsThisWeek(profile?.voice)
 
-  const { activities, loading: activityLoading } = useActivities(profile?.voice)
+  const {
+    activities,
+    loading: activityLoading,
+    error: activityError,
+    refetch: refetchActivities
+  } = useActivities(profile?.voice)
 
   return (
     <>
@@ -16,7 +25,12 @@ export const EventItemList = () => {
         Ensayos
       </h2>
       <Loading isLoading={rehearsalLoading} label={null}>
-        {rehearsalsThisWeek?.length ? (
+        {rehearsalError ? (
+          <ErrorView
+            message={rehearsalError}
+            onRetry={() => void refetchRehearsals()}
+          />
+        ) : rehearsalsThisWeek?.length ? (
           rehearsalsThisWeek.map((calendarEvent) => (
             <EventItem key={calendarEvent.id} calendarEvent={calendarEvent} />
           ))
@@ -29,7 +43,12 @@ export const EventItemList = () => {
         Eventos
       </h2>
       <Loading isLoading={activityLoading} label={null}>
-        {activities?.length ? (
+        {activityError ? (
+          <ErrorView
+            message={activityError}
+            onRetry={() => void refetchActivities()}
+          />
+        ) : activities?.length ? (
           activities.map((calendarEvent) => (
             <EventItem key={calendarEvent.id} calendarEvent={calendarEvent} />
           ))

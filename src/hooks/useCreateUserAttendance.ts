@@ -1,5 +1,6 @@
 import { createUserAttendance } from '@/services'
 import { useNotification } from './useNotification'
+import { normalizeError } from '@/errors'
 
 export function useCreateUserAttendance() {
   const { showNotification } = useNotification()
@@ -16,11 +17,12 @@ export function useCreateUserAttendance() {
           `Asistencia ${confirmed ? 'confirmada' : 'rechazada'}`
         )
       })
-      .catch(() => {
+      .catch((error) => {
         showNotification(
           'error',
-          `Error ${confirmed ? 'confirmando' : 'rechazando'} la asistencia`
+          normalizeError(error).message
         )
+        throw error
       })
   }
 

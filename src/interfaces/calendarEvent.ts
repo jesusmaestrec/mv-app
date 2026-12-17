@@ -28,12 +28,14 @@ export interface UseRehearsalsThisWeekReturn {
   rehearsalsThisWeek: CalendarEvent[] | null
   loading: boolean
   error: string | null
+  refetch: () => Promise<void>
 }
 
 export interface UseActivitiesReturn {
   activities: CalendarEvent[] | null
   loading: boolean
   error: string | null
+  refetch: () => Promise<void>
 }
 
 export interface UseCalendarEventReturn {

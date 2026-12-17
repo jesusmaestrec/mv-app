@@ -4,6 +4,7 @@ import type {
   NewCalendarEvent,
   InstrumentVoice
 } from '@/interfaces'
+import { normalizeError } from '@/errors'
 
 export async function getRehearsalsThisWeek(
   voice: InstrumentVoice
@@ -12,7 +13,8 @@ export async function getRehearsalsThisWeek(
     v: voice
   })
 
-  if (error || !data) throw new Error()
+  if (error) throw normalizeError(error)
+  if (!data) throw normalizeError({ code: 'PGRST116', status: 404 })
 
   return data
 }
@@ -24,7 +26,8 @@ export async function getActivities(
     v: voice
   })
 
-  if (error || !data) throw new Error()
+  if (error) throw normalizeError(error)
+  if (!data) throw normalizeError({ code: 'PGRST116', status: 404 })
 
   return data
 }
@@ -38,7 +41,8 @@ export async function getCalendarEvent(
     .eq('id', id)
     .single<CalendarEvent>()
 
-  if (error || !data) throw new Error()
+  if (error) throw normalizeError(error)
+  if (!data) throw normalizeError({ code: 'PGRST116', status: 404 })
 
   return data
 }
@@ -61,5 +65,5 @@ export async function createCalendarEvent(
     .select()
     .single()
 
-  if (error) throw new Error()
+  if (error) throw normalizeError(error)
 }

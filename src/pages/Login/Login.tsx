@@ -3,6 +3,7 @@ import { useAuth, useNotification } from '@/hooks'
 import { useNavigate } from 'react-router-dom'
 import { Mail, Lock } from 'lucide-react'
 import { Button, Input } from '@/components'
+import { normalizeError } from '@/errors'
 
 export const Login = () => {
   const [email, setEmail] = useState('')
@@ -29,8 +30,8 @@ export const Login = () => {
       .then(() => {
         navigate('/dashboard')
       })
-      .catch(() => {
-        showNotification('error', 'Error al iniciar sesión')
+      .catch((error) => {
+        showNotification('error', normalizeError(error).message)
       })
   }
 

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { createCalendarEvent } from '@/services'
 import type { NewCalendarEvent } from '@/interfaces'
 import { useNotification } from './useNotification'
+import { normalizeError } from '@/errors'
 
 export function useCreateCalendarEvent() {
   const { showNotification } = useNotification()
@@ -14,8 +15,9 @@ export function useCreateCalendarEvent() {
       .then(() => {
         showNotification('success', 'Evento creado con exito')
       })
-      .catch(() => {
-        showNotification('error', 'Error al crear el evento')
+      .catch((error) => {
+        showNotification('error', normalizeError(error).message)
+        throw error
       })
       .finally(() => {
         setLoading(false)

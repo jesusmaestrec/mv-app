@@ -1,5 +1,6 @@
 import { supabase } from './client'
 import type { AuthUser } from '@/interfaces'
+import { normalizeError } from '@/errors'
 
 export async function signIn(email: string, password: string) {
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -7,7 +8,7 @@ export async function signIn(email: string, password: string) {
     password
   })
 
-  if (error) throw error
+  if (error) throw normalizeError(error)
 
   return data.user
 }
@@ -15,13 +16,13 @@ export async function signIn(email: string, password: string) {
 export async function signOut() {
   const { error } = await supabase.auth.signOut()
 
-  if (error) throw error
+  if (error) throw normalizeError(error)
 }
 
 export async function getCurrentUser(): Promise<AuthUser | null> {
   const { data, error } = await supabase.auth.getUser()
 
-  if (error) return null
+  if (error) throw normalizeError(error)
 
   const user = data.user
 

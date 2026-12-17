@@ -4,6 +4,7 @@ import type {
   EventAttendance,
   UserAttendance
 } from '@/interfaces'
+import { normalizeError } from '@/errors'
 
 export async function getUserAttendance(
   eventId: string,
@@ -16,7 +17,8 @@ export async function getUserAttendance(
     .eq('userId', userId)
     .limit(1)
 
-  if (error || !data) throw new Error()
+  if (error) throw normalizeError(error)
+  if (!data) throw normalizeError({ code: 'PGRST116', status: 404 })
 
   return data[0]
 }
@@ -30,7 +32,7 @@ export async function getEventAttendance(
     })
     .single<EventAttendance>()
 
-  if (error) throw error
+  if (error) throw normalizeError(error)
 
   return {
     total: data?.total ?? 0,
@@ -46,7 +48,7 @@ export async function getEventApplicants(
     p_event_id: eventId
   })
 
-  if (error) throw error
+  if (error) throw normalizeError(error)
 
   return data ?? []
 }
@@ -68,7 +70,8 @@ export async function createUserAttendance(
     .select()
     .single()
 
-  if (error || !data) throw new Error()
+  if (error) throw normalizeError(error)
+  if (!data) throw normalizeError({ code: 'PGRST116', status: 404 })
 
   return data
 }
@@ -84,7 +87,8 @@ export async function updateUserAttendance(
     .select()
     .single()
 
-  if (error || !data) throw new Error()
+  if (error) throw normalizeError(error)
+  if (!data) throw normalizeError({ code: 'PGRST116', status: 404 })
 
   return data
 }

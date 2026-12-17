@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { getRehearsalsThisWeek } from '@/services'
 import type {
   CalendarEvent,
@@ -15,7 +15,7 @@ export function useRehearsalsThisWeek(
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
+  const loadRehearsals = useCallback(async () => {
     if (!voice) {
       setRehearsalsThisWeek(null)
       setLoading(false)
@@ -24,26 +24,29 @@ export function useRehearsalsThisWeek(
 
     setLoading(true)
     setError(null)
-    getRehearsalsThisWeek(voice)
-      .then((data) => {
-        setRehearsalsThisWeek(data)
-      })
-      .catch((err) => {
-        const message =
-          err instanceof Error
-            ? err.message
-            : 'Error cargando los eventos del calendario'
-        setError(message)
-        setRehearsalsThisWeek(null)
-      })
-      .finally(() => {
-        setLoading(false)
-      })
+    try {
+      const data = await getRehearsalsThisWeek(voice)
+      setRehearsalsThisWeek(data)
+    } catch (err) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Error cargando los eventos del calendario'
+      setError(message)
+      setRehearsalsThisWeek(null)
+    } finally {
+      setLoading(false)
+    }
   }, [voice])
+
+  useEffect(() => {
+    void loadRehearsals()
+  }, [loadRehearsals])
 
   return {
     rehearsalsThisWeek,
     loading,
-    error
+    error,
+    refetch: loadRehearsals
   }
 }

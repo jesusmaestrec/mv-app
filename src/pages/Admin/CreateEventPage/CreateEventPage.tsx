@@ -81,10 +81,13 @@ export const CreateEventPage = () => {
     const voices =
       newEvent.eventType !== 'rehearsal' ? bandaCompleta : newEvent.voices
 
-    await create({ ...newEvent, voices })
-
-    setNewEvent(initialEvent)
-    setRehearsalType(undefined)
+    try {
+      await create({ ...newEvent, voices })
+      setNewEvent(initialEvent)
+      setRehearsalType(undefined)
+    } catch {
+      return
+    }
   }
 
   return (

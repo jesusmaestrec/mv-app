@@ -45,15 +45,19 @@ export const AttendanceActions = () => {
       return
     }
 
-    if (!userAttendance) {
-      await create(calendarEvent.id, user.id, value)
-    } else {
-      await update(userAttendance.id, value)
-    }
+    try {
+      if (!userAttendance) {
+        await create(calendarEvent.id, user.id, value)
+      } else {
+        await update(userAttendance.id, value)
+      }
 
-    getUserAttendance(calendarEvent.id, user.id)
-    getEventAttendance(calendarEvent.id)
-    getEventApplicants(calendarEvent.id)
+      getUserAttendance(calendarEvent.id, user.id)
+      getEventAttendance(calendarEvent.id)
+      getEventApplicants(calendarEvent.id)
+    } catch {
+      return
+    }
   }
 
   const OPTIONS = [
