@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useParams } from 'react-router-dom'
 import {
@@ -6,6 +7,7 @@ import {
   getEventAttendance,
   getUserAttendance
 } from '@/services'
+import { supabase } from '@/services/client'
 import { useAuth } from './useAuth'
 
 export const calendarEventKeys = {
@@ -67,6 +69,46 @@ export function useCalendarEventDetail() {
       queryKey: calendarEventKeys.detail(requestedEventId)
     })
   }
+
+  useEffect(() => {
+    if (!eventId) return
+
+    const invalidateDetail = () => {
+      void queryClient.invalidateQueries({
+        queryKey: calendarEventKeys.detail(eventId)
+      })
+      void queryClient.invalidateQueries({ queryKey: ['activities'] })
+      void queryClient.invalidateQueries({ queryKey: ['rehearsals'] })
+    }
+
+    const channel = supabase
+      .channel(`calendar-event-${eventId}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'calendar_events',
+          filter: `id=eq.${eventId}`
+        },
+        invalidateDetail
+      )
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'attendances',
+          filter: `event_id=eq.${eventId}`
+        },
+        invalidateDetail
+      )
+      .subscribe()
+
+    return () => {
+      void supabase.removeChannel(channel)
+    }
+  }, [eventId, queryClient])
 
   return {
     loading:

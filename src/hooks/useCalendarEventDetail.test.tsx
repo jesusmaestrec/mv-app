@@ -23,6 +23,20 @@ vi.mock('@/services', () => ({
   getUserAttendance: (...args: unknown[]) => getUserAttendance(...args)
 }))
 
+const channel = {
+  on: vi.fn(),
+  subscribe: vi.fn()
+}
+channel.on.mockReturnValue(channel)
+channel.subscribe.mockReturnValue(channel)
+
+vi.mock('@/services/client', () => ({
+  supabase: {
+    channel: vi.fn(() => channel),
+    removeChannel: vi.fn()
+  }
+}))
+
 vi.mock('react-router-dom', async (importOriginal) => {
   const actual = await importOriginal<typeof import('react-router-dom')>()
   return {
