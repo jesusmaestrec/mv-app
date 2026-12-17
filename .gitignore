@@ -34,6 +34,10 @@ yarn.lock
 # Coverage
 coverage/
 
+# Playwright
+test-results/
+playwright-report/
+
 # Test output and caches
 /jest/
 /jest-cache/
