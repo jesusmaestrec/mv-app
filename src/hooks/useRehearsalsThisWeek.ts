@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { getRehearsalsThisWeek } from '@/services'
+import { normalizeError } from '@/errors'
 import type {
-  CalendarEvent,
   InstrumentVoice,
   UseRehearsalsThisWeekReturn
 } from '@/interfaces'
@@ -9,44 +9,20 @@ import type {
 export function useRehearsalsThisWeek(
   voice?: InstrumentVoice | null
 ): UseRehearsalsThisWeekReturn {
-  const [rehearsalsThisWeek, setRehearsalsThisWeek] = useState<
-    CalendarEvent[] | null
-  >(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const query = useQuery({
+    queryKey: ['rehearsals', voice],
+    queryFn: () => getRehearsalsThisWeek(voice as InstrumentVoice),
+    enabled: !!voice
+  })
 
-  const loadRehearsals = useCallback(async () => {
-    if (!voice) {
-      setRehearsalsThisWeek(null)
-      setLoading(false)
-      return
-    }
-
-    setLoading(true)
-    setError(null)
-    try {
-      const data = await getRehearsalsThisWeek(voice)
-      setRehearsalsThisWeek(data)
-    } catch (err) {
-      const message =
-        err instanceof Error
-          ? err.message
-          : 'Error cargando los eventos del calendario'
-      setError(message)
-      setRehearsalsThisWeek(null)
-    } finally {
-      setLoading(false)
-    }
-  }, [voice])
-
-  useEffect(() => {
-    void loadRehearsals()
-  }, [loadRehearsals])
+  const refetch = async () => {
+    await query.refetch()
+  }
 
   return {
-    rehearsalsThisWeek,
-    loading,
-    error,
-    refetch: loadRehearsals
+    rehearsalsThisWeek: query.data ?? null,
+    loading: query.isLoading,
+    error: query.error ? normalizeError(query.error).message : null,
+    refetch
   }
 }
