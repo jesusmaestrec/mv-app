@@ -1,4 +1,4 @@
-.PHONY: help install dev build lint format preview clean test check
+.PHONY: help install dev build lint format preview clean test test-e2e check
 
 # Variables
 NODE_VERSION := 24
@@ -23,6 +23,7 @@ help:
 	@echo "  $(BLUE)make lint-fix$(NC)     - Fix ESLint errors automatically"
 	@echo "  $(BLUE)make format$(NC)       - Format code with Prettier"
 	@echo "  $(BLUE)make test$(NC)         - Run the Vitest test suite"
+	@echo "  $(BLUE)make test-e2e$(NC)     - Run Playwright end-to-end tests"
 	@echo "  $(BLUE)make clean$(NC)        - Clean build artifacts"
 	@echo "  $(BLUE)make check$(NC)        - Run lint and type checks"
 	@echo ""
@@ -61,6 +62,10 @@ format:
 test:
 	@echo "$(GREEN)Running Vitest tests...$(NC)"
 	$(PNPM) test
+
+test-e2e: build
+	@echo "$(GREEN)Running Playwright end-to-end tests...$(NC)"
+	$(PNPM) test:e2e
 
 check:
 	@echo "$(GREEN)Running checks (TypeScript + ESLint)...$(NC)"

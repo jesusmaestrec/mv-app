@@ -4,23 +4,27 @@ import { App } from '@/App'
 import { AuthGate } from './AuthGate'
 
 const CalendarEventDetail = lazy(() =>
-  import('@/pages').then((module) => ({
-    default: module.CalendarEventDetail
-  }))
+  import('@/pages/CalendarEventDetail/CalendarEventDetail').then(
+    (module) => ({ default: module.CalendarEventDetail })
+  )
 )
 const CreateEventPage = lazy(() =>
-  import('@/pages').then((module) => ({
-    default: module.CreateEventPage
-  }))
+  import('@/pages/Admin/CreateEventPage/CreateEventPage').then(
+    (module) => ({ default: module.CreateEventPage })
+  )
 )
 const Dashboard = lazy(() =>
-  import('@/pages').then((module) => ({ default: module.Dashboard }))
+  import('@/pages/Dashboard/Dashboard').then((module) => ({
+    default: module.Dashboard
+  }))
 )
 const Login = lazy(() =>
-  import('@/pages').then((module) => ({ default: module.Login }))
+  import('@/pages/Login/Login').then((module) => ({ default: module.Login }))
 )
 const ProfilePage = lazy(() =>
-  import('@/pages').then((module) => ({ default: module.ProfilePage }))
+  import('@/pages/ProfilePage/ProfilePage').then((module) => ({
+    default: module.ProfilePage
+  }))
 )
 
 function RouteFallback() {
