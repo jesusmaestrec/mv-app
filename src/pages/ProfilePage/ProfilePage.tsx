@@ -79,7 +79,7 @@ export function ProfilePage() {
         {/* DANGER ZONE */}
         <div className="bg-white rounded-3xl shadow-sm ring-1 ring-black/5 overflow-hidden">
           <button
-            onClick={logout}
+            onClick={() => void logout()}
             className="w-full flex items-center gap-3 px-4 py-4 hover:bg-rose-50 active:scale-[0.99] transition"
           >
             <LogOut className="h-5 w-5 text-rose-500" />

@@ -1,9 +1,18 @@
-import { useProfileStore } from '@/store'
+import { useQuery } from '@tanstack/react-query'
+import { getProfile } from '@/services'
+import { useAuth } from './useAuth'
 
 export function useProfile() {
-  const profile = useProfileStore((state) => state.profile)
-  const loading = useProfileStore((state) => state.loading)
-  const getProfile = useProfileStore((state) => state.getProfile)
+  const { user } = useAuth()
+
+  const { data: profile, isLoading: loading } = useQuery({
+    queryKey: ['profile', user?.id],
+    queryFn: () => {
+      if (!user?.id) throw new Error('Cannot load profile without a user')
+      return getProfile(user.id)
+    },
+    enabled: !!user?.id
+  })
 
   return {
     profile,

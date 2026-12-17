@@ -25,7 +25,7 @@ export const Login = () => {
 
     if (!isFormValid) return
 
-    await login(email, password)
+    await login({ email, password })
       .then(() => {
         navigate('/dashboard')
       })

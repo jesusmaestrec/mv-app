@@ -1,18 +1,24 @@
-import { useAuthStore } from '@/store'
+import { useAuthUser } from './useAuthUser'
+import { useLogin } from './useLogin'
+import { useLogout } from './useLogout'
 
 export function useAuth() {
-  const user = useAuthStore((state) => state.user)
-  const loading = useAuthStore((state) => state.loading)
-  const login = useAuthStore((state) => state.login)
-  const isLogging = useAuthStore((state) => state.isLogging)
-  const logout = useAuthStore((state) => state.logout)
+  const { data: user, isLoading, isFetching } = useAuthUser()
+
+  const login = useLogin()
+  const logout = useLogout()
 
   return {
     user,
-    loading,
-    login,
-    isLogging,
-    logout,
+
+    loading: isLoading,
+    refreshing: isFetching,
+
+    login: login.mutateAsync,
+    isLogging: login.isPending,
+
+    logout: logout.mutateAsync,
+
     isAuthenticated: !!user
   }
 }
