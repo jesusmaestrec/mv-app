@@ -4,14 +4,14 @@ import { App } from '@/App'
 import { AuthGate } from './AuthGate'
 
 const CalendarEventDetail = lazy(() =>
-  import('@/pages/CalendarEventDetail/CalendarEventDetail').then(
-    (module) => ({ default: module.CalendarEventDetail })
-  )
+  import('@/pages/CalendarEventDetail/CalendarEventDetail').then((module) => ({
+    default: module.CalendarEventDetail
+  }))
 )
 const CreateEventPage = lazy(() =>
-  import('@/pages/Admin/CreateEventPage/CreateEventPage').then(
-    (module) => ({ default: module.CreateEventPage })
-  )
+  import('@/pages/Admin/CreateEventPage/CreateEventPage').then((module) => ({
+    default: module.CreateEventPage
+  }))
 )
 const Dashboard = lazy(() =>
   import('@/pages/Dashboard/Dashboard').then((module) => ({

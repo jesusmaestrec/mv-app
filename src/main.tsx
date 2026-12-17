@@ -6,11 +6,7 @@ import {
 } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { AppRouter } from './routes'
-import {
-  ErrorBoundary,
-  NotificationList,
-  OfflineIndicator
-} from './components'
+import { ErrorBoundary, NotificationList, OfflineIndicator } from './components'
 import { normalizeError } from './errors'
 import { useNotificationStore } from './store'
 import './index.css'

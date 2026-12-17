@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
 
-test('login form validates credentials and disables submit', async ({ page }) => {
+test('login form validates credentials and disables submit', async ({
+  page
+}) => {
   await page.goto('/login')
 
   await expect(
