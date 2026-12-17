@@ -22,9 +22,7 @@ function createWrapper() {
 
   return function Wrapper({ children }: { children: ReactNode }) {
     return (
-      <QueryClientProvider client={queryClient}>
-        {children}
-      </QueryClientProvider>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     )
   }
 }
@@ -60,10 +58,9 @@ describe('dashboard queries', () => {
   it('loads rehearsals for the selected voice', async () => {
     getRehearsalsThisWeek.mockResolvedValue([{ id: 'rehearsal-1' }])
 
-    const { result } = renderHook(
-      () => useRehearsalsThisWeek('bombardino_1'),
-      { wrapper: createWrapper() }
-    )
+    const { result } = renderHook(() => useRehearsalsThisWeek('bombardino_1'), {
+      wrapper: createWrapper()
+    })
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false)

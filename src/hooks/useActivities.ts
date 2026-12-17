@@ -1,10 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { getActivities } from '@/services'
 import { normalizeError } from '@/errors'
-import type {
-  InstrumentVoice,
-  UseActivitiesReturn
-} from '@/interfaces'
+import type { InstrumentVoice, UseActivitiesReturn } from '@/interfaces'
 
 export function useActivities(
   voice?: InstrumentVoice | null

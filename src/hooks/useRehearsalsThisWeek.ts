@@ -1,10 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { getRehearsalsThisWeek } from '@/services'
 import { normalizeError } from '@/errors'
-import type {
-  InstrumentVoice,
-  UseRehearsalsThisWeekReturn
-} from '@/interfaces'
+import type { InstrumentVoice, UseRehearsalsThisWeekReturn } from '@/interfaces'
 
 export function useRehearsalsThisWeek(
   voice?: InstrumentVoice | null
